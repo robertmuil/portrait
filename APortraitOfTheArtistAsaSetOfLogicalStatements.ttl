@@ -1,93 +1,30 @@
-@prefix : <http://muil.org/logic_portrait/> .
+@prefix : <http://muil.org/ontology/portrait/> .
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix vann: <http://purl.org/vocab/vann/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-@base <http://muil.org/logic_portrait/> .
+@base <http://muil.org/ontology/portrait/> .
 
 <> a owl:Ontology ;
     skos:prefLabel "A Portrait of the Artist as a Set of Logical Statements" ;
     skos:altLabel "Logical Portrait of the Artist" ;
     skos:altLabel "A Person as Data" ;
     skos:description "A logical representation of the artist's identity and personal life, structured as a set of statements." ;
-    vann:preferredNamespacePrefix "artist" ;
+    vann:preferredNamespacePrefix "portrait" ;
     .
-
 
 :Person a owl:Class ;
     owl:equivalentClass foaf:Person ;
     .
-
-:Artist a owl:Class ;
-    rdfs:subClassOf :Person ;
-    skos:prefLabel "Me" ;
-    skos:altLabel "Myself" ;
-    skos:definition "A representation of myself as a person." ;
-    skos:scopeNote "Intend this to be a singleton class locked to the subject of this." ;
-    owl:hasKey ( foaf:name ) ;
-    owl:oneOf ( :robertlestermuil1981 ) ;
-    .
-
 :EmailAccount a owl:Class ;
     rdfs:subClassOf foaf:OnlineAccount ;
     skos:prefLabel "Email Account" ;
-    .
-
-:robertlestermuil1981 a :Artist ;
-    foaf:name "Robert Lester Muil" ;
-    foaf:givenName "Robert" ;
-    foaf:familyName "Muil" ;
-    # TODO: allow inferring foaf:mbox from being identified by an email address.
-    foaf:mbox <mailto:robertmuil@gmail.com> ; # IRI or string?
-    adms:identifier <mailto:robertmuil@gmail.com> ;
-    :sonOf :nicoletteannemuil, :ianlestermuil ;
-    :fatherOf :clarajanemuil, :rowanelliemuil ;
-    :spouseOf :lianneclairemuil ;
-    :sibling :bradleycliffordmuil, :janepeggymuil ;
-    .
-
-:nicoletteannemuil a :Person ;
-    foaf:name "Nicolette Anne Muil" ;
-    foaf:givenName "Nicolette" ;
-    foaf:familyName "Muil" ;
-    skos:prefLabel "Nicky Muil" ;
-    :motherOf :robertlestermuil1981, :bradleycliffordmuil, :janepeggymuil ;
-    :spouseOf :ianlestermuil ;
-
-    .
-
-:cecilrobertgrahamcole a :Person ;
-    foaf:name "Cecil Robert Graham Cole" ;
-    foaf:givenName "Cecil" ;
-    foaf:familyName "Cole" ;
-    skos:prefLabel "Cecil Cole" ;
-    :birthPlace "Kent, England" ;
-    :deathPlace "Kent, England?" ;
-    rdfs:comment "Cecil Cole changed name to Robert Graham after deserting from the navy in South Africa."@en ;
-    .
-
-:lianneclairemuil a :Person ;
-    foaf:name "Lianne Claire Muil" ;
-    foaf:givenName "Lianne" ;
-    foaf:familyName "Muil" ;
-    :spouseOf :robertlestermuil1981 ;
-    :motherOf :clarajanemuil, :rowanelliemuil ;
-    :siblingOf :nigelunderwood2 ;
-    :daughterOf :jacquelinefionaunderwood, :adrianunderwood ;
-    .
-
-:jacquelinefionaunderwood a :Person ;
-    foaf:name "Jacqueline Fiona Underwood" ;
-    foaf:givenName "Jacqueline" ;
-    foaf:familyName "Underwood" ;
-    :motherOf :lianneclairemuil ;
-    :spouseOf :adrianunderwood ;
-    :siblingOf :nigelunderwood1 ;
     .
 
 :LifeEvent a owl:Class ;
@@ -96,20 +33,73 @@
     skos:definition "A significant event in the life of the artist." ;
     .
 
-:emigration_from_australia a :LifeEvent, time:Instant ;
-    skos:prefLabel "Emigration from Australia" ;
-    skos:definition "when I left Australia to travel around the world, and have not lived in Australia since." ;
-    time:inXSDDateTime "2005-04-01T00:00:00Z"^^xsd:dateTime ;
+:Incapacitation a owl:Class ;
+    rdfs:subClassOf :LifeEvent, time:Instant ;
+    skos:prefLabel "Incapacitation" ;
+    skos:definition "An event where a person is permanently no longer able to perform normal activities due to health or other reasons and ceases to be capable of having dependants." ;
     .
 
-# This follows the pattern of being both an Email Account *and* an Indentifier...
-# I'm not yet sure about this.
-<mailto:robertmuil@gmail.com> a adms:Identifier, :EmailAccount  ;
-    skos:notation "robertmuil@gmail.com" ;
-    :registeredAt [
-        a time:Instant ;
-        time:before :emigration_from_australia ;
-    ] ;
+:Death a owl:Class ;
+    rdfs:subClassOf :Incapacitation ;
+    skos:prefLabel "Death" ;
+    skos:definition "The event of a person ceasing to live." ;
+    .
+
+:Role a owl:Class ;
+    rdfs:subClassOf owl:Thing, time:ProperInterval ;
+    skos:prefLabel "Role" ;
+    skos:definition "A role that a person can have in relation to another person." ;
+    .
+
+:GuardianShip a :Role ;
+    rdfs:subClassOf :Person ;
+    skos:prefLabel "Guardian" ;
+    skos:definition "A person who is a guardian of another person, typically a parent or legal guardian." ;
+    .
+
+:activatesFollowing a owl:ObjectProperty ;
+    rdfs:domain :Role ;
+    rdfs:range time:TemporalEntity ;
+    skos:prefLabel "activates following" ;
+    skos:definition "A property indicating that a role is not active until at least the following event (point in time)." ;
+    .
+
+:hasAgent a owl:ObjectProperty ;
+    rdfs:range foaf:Agent ;
+    skos:prefLabel "has agent" ;
+    skos:definition "A property indicating that something has an agent that is 'responsible' for that thing." ;
+    .
+
+:hasPatient a owl:ObjectProperty ;
+    rdfs:range foaf:Agent ;
+    skos:prefLabel "has patient" ;
+    skos:definition "A property indicating that something has a patient that is 'affected' by that thing." ;
+    .
+
+:fulfilledBy a owl:ObjectProperty ;
+    rdfs:domain :Role ;
+    rdfs:range :Person ;
+    rdfs:subPropertyOf :hasAgent ;
+    skos:prefLabel "fulfilled by" ;
+    skos:definition "A property indicating that a role has an agent, the person who fulfils that role." ;
+    .
+
+:guardianshipOf a owl:ObjectProperty ;
+    rdfs:domain :GuardianShip ;
+    rdfs:range :Person ;
+    rdfs:subPropertyOf :fulfilledBy ;
+    skos:prefLabel "guardianship of" ;
+    skos:definition "A property indicating over whom the guardian has guardianship." ;
+    .
+
+:fulfils a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Role ;
+    owl:inverseOf :fulfilledBy ;
+    skos:prefLabel "fulfils" ;
+    skos:altLabel "has role" ;
+    skos:altLabel "is role of" ;
+    skos:definition "A property indicating that a person has a specific role." ;
     .
 
 :friendOf a owl:ObjectProperty, owl:SymmetricProperty ;
