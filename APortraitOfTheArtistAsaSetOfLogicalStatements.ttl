@@ -115,3 +115,19 @@
     skos:prefLabel "spouse of" ;
     skos:definition "A person who is a spouse of another person." ;
     .
+
+:childOf a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Person ;
+    skos:prefLabel "child of" ;
+    skos:definition "A person who is a child of another person." ;
+    .
+
+:parentOf a owl:ObjectProperty ;
+    rdfs:domain :Person ;
+    rdfs:range :Person ;
+    owl:inverseOf :childOf ;
+    skos:prefLabel "parent of" ;
+    skos:definition "A person who is a parent of another person." ;
+    .
+

@@ -189,3 +189,10 @@
     skos:prefLabel "Mitchel Box" ;
     .
 
+:romanbox a :Person ;
+    foaf:givenName "Roman" ;
+    foaf:name "Roman John Bradley Box" ;
+    foaf:familyName "Box" ;
+    skos:prefLabel "Roman John Bradley Box" ;
+    portrait:childOf :janepeggymuil, :mitchelbox ;
+    .
