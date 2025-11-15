@@ -15,6 +15,7 @@
     skos:prefLabel "Portrait of Robert Lester Muil" ;
     skos:description "A personal portrait of Robert Muil expressed using the Logical Portrait ontology." ;
     owl:imports <http://muil.org/ontology/portrait/> ;
+    vann:preferredNamespacePrefix "rlm" ;
     .
 
 :TheArtist a owl:Class ;
