@@ -14,6 +14,7 @@
 <> a owl:Ontology ;
     skos:prefLabel "Portrait of Robert Lester Muil" ;
     skos:description "A personal portrait of Robert Muil expressed using the Logical Portrait ontology." ;
+    rdfs:comment "This specifically is the scaffolding (the skeleton) for my own personal data portrait."@en ;
     owl:imports <http://muil.org/ontology/portrait/> ;
     vann:preferredNamespacePrefix "rlm" ;
     .
