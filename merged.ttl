@@ -1,0 +1,195 @@
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix portrait: <http://muil.org/ontology/portrait/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rlm: <http://muil.org/data/portrait_robert/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+rlm: a owl:Ontology ;
+    vann:preferredNamespacePrefix "rlm" ;
+    rdfs:comment "This specifically is the scaffolding (the skeleton) for my own personal data portrait."@en ;
+    owl:imports portrait: ;
+    skos:description "A personal portrait of Robert Muil expressed using the Logical Portrait ontology." ;
+    skos:prefLabel "Portrait of Robert Lester Muil" .
+
+rlm:TheArtist a owl:Class ;
+    rdfs:subClassOf portrait:Person ;
+    owl:hasKey ( foaf:name ) ;
+    owl:oneOf ( rlm:robertlestermuil1981 ) ;
+    skos:altLabel "Myself",
+        "Subject" ;
+    skos:definition "A representation of myself as a person." ;
+    skos:prefLabel "Me" ;
+    skos:scopeNote "Intend this to be a singleton class locked to the subject of this." .
+
+rlm:cecilrobertgrahamcole a rlm:Person ;
+    portrait:birthPlace "Kent, England" ;
+    portrait:deathPlace "Kent, England?" ;
+    rdfs:comment "Cecil Cole changed name to Robert Graham after deserting from the navy in South Africa."@en ;
+    skos:prefLabel "Cecil Cole" ;
+    foaf:familyName "Cole" ;
+    foaf:givenName "Cecil" ;
+    foaf:name "Cecil Robert Graham Cole" .
+
+rlm:romanbox a rlm:Person ;
+    portrait:childOf rlm:janepeggymuil,
+        rlm:mitchelbox ;
+    skos:prefLabel "Roman John Bradley Box" ;
+    foaf:familyName "Box" ;
+    foaf:givenName "Roman" ;
+    foaf:name "Roman John Bradley Box" .
+
+rlm:rowans_guardianship0 a rlm:GuardianShip ;
+    portrait:guardian rlm:lianneclairemuil,
+        rlm:robertlestermuil1981 ;
+    portrait:guardianShipOf rlm:rowanelliemuil ;
+    skos:definition "The initial guardianship of Rowan Ellie Muil." ;
+    skos:prefLabel "Rowan's Guardianship" .
+
+rlm:rowans_guardianship2 a rlm:GuardianShip ;
+    portrait:guardian rlm:michaelsomersmith,
+        rlm:rebeccasomersmith ;
+    portrait:guardianShipOf rlm:rowanelliemuil ;
+    skos:definition "The guardianship of Rowan Ellie Muil after the incapacitation of her maternal grandmother." ;
+    skos:prefLabel "Rowan's Guardianship" ;
+    time:after rlm:incapacitation_of_jacquelinefionaunderwood,
+        rlm:rowans_guardianship1 .
+
+rlm:dummy_death_of_robertlestermuil a portrait:Death,
+        time:Instant ;
+    portrait:subject rlm:robertlestermuil1981 ;
+    rdfs:comment "TESTING ONLY"@en ;
+    skos:definition "A dummy death event for Robert Lester Muil to test system." ;
+    skos:prefLabel "Dummy Death of Robert Lester Muil" ;
+    time:inXSDDateTime "2025-06-10T19:00:00+00:00"^^xsd:dateTime .
+
+rlm:emigration_from_australia a rlm:LifeEvent,
+        time:Instant ;
+    skos:definition "when I left Australia to travel around the world, and have not lived in Australia since." ;
+    skos:prefLabel "Emigration from Australia" ;
+    time:inXSDDateTime "2005-04-01T00:00:00+00:00"^^xsd:dateTime .
+
+rlm:incapacitation_of_robertlestermuil a portrait:Incapacitation,
+        time:Instant ;
+    portrait:subject rlm:robertlestermuil1981 ;
+    skos:definition "The event when Robert Lester Muil became incapacitated." ;
+    skos:prefLabel "Incapacitation of Robert Lester Muil" ;
+    time:after rlm:last_known_compos_mentis_of_robertlestermuil ;
+    time:hasTime rlm:dummy_death_of_robertlestermuil .
+
+rlm:juliakietzmann a rlm:Person ;
+    portrait:friendOf rlm:lianneclairemuil,
+        rlm:robertlestermuil1981 ;
+    portrait:spouseOf rlm:timkietzmann ;
+    skos:prefLabel "Julia Kietzmann" ;
+    foaf:familyName "Kietzmann" ;
+    foaf:givenName "Julia" ;
+    foaf:name "Julia Kietzmann" .
+
+rlm:last_known_compos_mentis_of_robertlestermuil time:inXSDDateTime "2025-06-10T18:00:00+00:00"^^xsd:dateTime .
+
+rlm:nicoletteannemuil a rlm:Person ;
+    portrait:motherOf rlm:bradleycliffordmuil,
+        rlm:janepeggymuil,
+        rlm:robertlestermuil1981 ;
+    portrait:spouseOf rlm:ianlestermuil ;
+    skos:prefLabel "Nicky Muil" ;
+    foaf:familyName "Muil" ;
+    foaf:givenName "Nicolette" ;
+    foaf:name "Nicolette Anne Muil" .
+
+rlm:rowans_guardianship1 a rlm:GuardianShip ;
+    portrait:guardian rlm:jacquelinefionaunderwood,
+        rlm:lianneclairemuil ;
+    portrait:guardianShipOf rlm:rowanelliemuil ;
+    skos:definition "The guardianship of Rowan Ellie Muil after the incapacitation of BOTH of her parents." ;
+    skos:prefLabel "Rowan's Guardianship" ;
+    time:after rlm:incapacitation_of_lianneclairemuil,
+        rlm:incapacitation_of_robertlestermuil,
+        rlm:rowansguardianship0 .
+
+rlm:timkietzmann a rlm:Person ;
+    portrait:friendOf rlm:lianneclairemuil,
+        rlm:robertlestermuil1981 ;
+    portrait:spouseOf rlm:juliakietzmann ;
+    skos:prefLabel "Tim Kietzmann" ;
+    foaf:familyName "Kietzmann" ;
+    foaf:givenName "Tim" ;
+    foaf:name "Tim Kietzmann" .
+
+rlm:bradleycliffordmuil a rlm:Person ;
+    portrait:spouseOf rlm:jessbuchanan ;
+    skos:prefLabel "Bradley Muil" ;
+    foaf:familyName "Muil" ;
+    foaf:givenName "Bradley" ;
+    foaf:name "Bradley Clifford Muil" .
+
+rlm:clarajanemuil a rlm:Person ;
+    skos:prefLabel "Clara Muil" ;
+    foaf:familyName "Muil" ;
+    foaf:givenName "Clara" ;
+    foaf:name "Clara Jane Muil" .
+
+rlm:jacquelinefionaunderwood a rlm:Person ;
+    portrait:motherOf rlm:lianneclairemuil ;
+    portrait:siblingOf rlm:nigelunderwood1 ;
+    portrait:spouseOf rlm:adrianunderwood ;
+    foaf:familyName "Underwood" ;
+    foaf:givenName "Jacqueline" ;
+    foaf:name "Jacqueline Fiona Underwood" .
+
+rlm:mitchelbox a rlm:Person ;
+    skos:prefLabel "Mitchel Box" ;
+    foaf:familyName "Box" ;
+    foaf:givenName "Mitchel" ;
+    foaf:name "Mitchel Box" .
+
+<mailto:robertmuil@gmail.com> a rlm:EmailAccount,
+        adms:Identifier ;
+    rlm:registeredAt [ a time:Instant ;
+            time:before rlm:emigration_from_australia ] ;
+    skos:notation "robertmuil@gmail.com" .
+
+rlm:janepeggymuil a rlm:Person ;
+    portrait:spouseOf rlm:mitchelbox ;
+    skos:prefLabel "Jane Muil" ;
+    foaf:familyName "Muil" ;
+    foaf:givenName "Jane" ;
+    foaf:name "Jane Peggy Muil" .
+
+rlm:rowanelliemuil a rlm:Person ;
+    skos:prefLabel "Rowan Muil" ;
+    foaf:familyName "Muil" ;
+    foaf:givenName "Rowan" ;
+    foaf:name "Rowan Ellie Muil" .
+
+rlm:lianneclairemuil a rlm:Person ;
+    portrait:daughterOf rlm:adrianunderwood,
+        rlm:jacquelinefionaunderwood ;
+    portrait:motherOf rlm:clarajanemuil,
+        rlm:rowanelliemuil ;
+    portrait:siblingOf rlm:nigelunderwood2 ;
+    portrait:spouseOf rlm:robertlestermuil1981 ;
+    foaf:familyName "Muil" ;
+    foaf:givenName "Lianne" ;
+    foaf:name "Lianne Claire Muil" .
+
+rlm:robertlestermuil1981 a rlm:Artist ;
+    portrait:fatherOf rlm:clarajanemuil,
+        rlm:rowanelliemuil ;
+    portrait:sibling rlm:bradleycliffordmuil,
+        rlm:janepeggymuil ;
+    portrait:sonOf rlm:ianlestermuil,
+        rlm:nicoletteannemuil ;
+    portrait:spouseOf rlm:lianneclairemuil ;
+    adms:identifier <mailto:robertmuil@gmail.com> ;
+    foaf:familyName "Muil" ;
+    foaf:givenName "Robert" ;
+    foaf:mbox <mailto:robertmuil@gmail.com> ;
+    foaf:name "Robert Lester Muil" .
+

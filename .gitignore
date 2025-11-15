@@ -1,1 +1,3 @@
 data/*/inferred.ttl
+__pycache__
+*.egg-info
