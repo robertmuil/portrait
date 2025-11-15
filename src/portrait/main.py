@@ -9,6 +9,54 @@ from rdflib import Graph
 
 app = typer.Typer(help="Portrait RDF helper: merge, infer, and run SPARQL queries")
 
+# Module-level typer defaults to avoid function calls in argument defaults.
+_INPUTS_ARG = typer.Argument(
+    ...,
+    help="Input file paths or glob patterns to merge",
+)
+_OUTPUT_MERGE = typer.Option(
+    None,
+    "-o",
+    "--output",
+    help="Output TTL file (default: merged.ttl in same folder as first input)",
+)
+_ONTOLOGY_OPT = typer.Option(
+    ["models/portrait_ontology.ttl"],
+    "-m",
+    "--model",
+    help="Ontology/model TTL file(s) or glob pattern",
+)
+_DATA_OPT = typer.Option(
+    ["data/rlm/*.ttl"],
+    "-d",
+    "--data",
+    help="Data TTL file(s) or glob pattern",
+)
+_OUTPUT_INFER = typer.Option(
+    Path("inferred.ttl"),
+    "-o",
+    "--output",
+    help="Output TTL file where inferred triples are written",
+)
+_QUERY_FILE_ARG = typer.Argument(..., exists=True, readable=True)
+_DATA_FILE_OPT = typer.Option(
+    Path("inferred.ttl"),
+    "-d",
+    "--data",
+    help="RDF data file (Turtle) to query",
+)
+_OUTPUT_JSON = typer.Option(
+    False,  # noqa: FBT003
+    "--json",
+    help="Output results as JSON instead of TSV",
+)
+_INTERMEDIATE_PATH = typer.Option(
+    Path("inferred.ttl"),
+    "-i",
+    "--inferred",
+    help="Intermediate inferred TTL path",
+)
+
 
 def _expand_globs(patterns: list[str]) -> list[Path]:
     """Expand glob patterns into a list of existing Paths, preserving order."""
@@ -30,22 +78,19 @@ def _expand_globs(patterns: list[str]) -> list[Path]:
 
 @app.command()
 def merge(
-    inputs: list[str] = typer.Argument(
-        ...,
-        help="Input file paths or glob patterns to merge",
-    ),
-    output: Path = typer.Option(
-        Path("merged.ttl"),
-        "-o",
-        "--output",
-        help="Output TTL file",
-    ),
-):
+    inputs: list[str] = _INPUTS_ARG,
+    output: Path | None = _OUTPUT_MERGE,
+) -> None:
     """Merge multiple Turtle files into a single Turtle file."""
     files = _expand_globs(inputs)
     if not files:
         typer.echo("No input files found.", err=True)
         raise typer.Exit(1)
+
+    # If no output path provided, use merged.ttl in the
+    # same directory as the first input
+    if output is None:
+        output = files[0].parent / "merged.ttl"
 
     g = Graph()
     for f in files:
@@ -58,25 +103,10 @@ def merge(
 
 @app.command()
 def infer(
-    ontology: list[str] = typer.Option(
-        ["models/portrait_ontology.ttl"],
-        "-m",
-        "--model",
-        help="Ontology/model TTL file(s) or glob pattern",
-    ),
-    data: list[str] = typer.Option(
-        ["data/rlm/*.ttl"],
-        "-d",
-        "--data",
-        help="Data TTL file(s) or glob pattern",
-    ),
-    output: Path = typer.Option(
-        Path("inferred.ttl"),
-        "-o",
-        "--output",
-        help="Output TTL file where inferred triples are written",
-    ),
-):
+    ontology: list[str] = _ONTOLOGY_OPT,
+    data: list[str] = _DATA_OPT,
+    output: Path = _OUTPUT_INFER,
+) -> None:
     """Run OWL/RDFS inference over ontology + data and write an inferred Turtle file.
 
     Uses the `owlrl` implementation (OWLRL) to expand the graph in-memory.
@@ -100,19 +130,10 @@ def infer(
 
 @app.command()
 def query(
-    query_file: Path = typer.Argument(..., exists=True, readable=True),
-    data_file: Path = typer.Option(
-        Path("inferred.ttl"),
-        "-d",
-        "--data",
-        help="RDF data file (Turtle) to query",
-    ),
-    output_json: bool = typer.Option(
-        False,
-        "--json",
-        help="Output results as JSON instead of TSV",
-    ),
-):
+    query_file: Path = _QUERY_FILE_ARG,
+    data_file: Path = _DATA_FILE_OPT,
+    output_json: bool = _OUTPUT_JSON,
+) -> None:
     """Execute a SPARQL query file against an RDF data file and print results.
 
     By default prints TSV rows; use --json to output JSON array of bindings.
@@ -148,31 +169,12 @@ def query(
 
 @app.command()
 def run(
-    query_file: Path = typer.Argument(..., exists=True, readable=True),
-    ontology: list[str] = typer.Option(
-        ["models/portrait_ontology.ttl"],
-        "-m",
-        "--model",
-        help="Ontology/model TTL file(s) or glob pattern",
-    ),
-    data: list[str] = typer.Option(
-        ["data/rlm/*.ttl"],
-        "-d",
-        "--data",
-        help="Data TTL file(s) or glob pattern",
-    ),
-    intermediate: Path = typer.Option(
-        Path("inferred.ttl"),
-        "-i",
-        "--inferred",
-        help="Intermediate inferred TTL path",
-    ),
-    output_json: bool = typer.Option(
-        False,
-        "--json",
-        help="Output query results as JSON instead of TSV",
-    ),
-):
+    query_file: Path = _QUERY_FILE_ARG,
+    ontology: list[str] = _ONTOLOGY_OPT,
+    data: list[str] = _DATA_OPT,
+    intermediate: Path = _INTERMEDIATE_PATH,
+    output_json: bool = _OUTPUT_JSON,
+) -> None:
     """Run inference (ontology+data -> inferred.ttl) then execute the given SPARQL query against it."""
     # run infer
     infer.callback(ontology=ontology, data=data, output=intermediate)
