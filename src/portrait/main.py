@@ -33,10 +33,10 @@ _DATA_OPT = typer.Option(
     help="Data TTL file(s) or glob pattern",
 )
 _OUTPUT_INFER = typer.Option(
-    Path("inferred.ttl"),
+    None,
     "-o",
     "--output",
-    help="Output TTL file where inferred triples are written",
+    help="Output TTL file (default: inferred.ttl in same folder as first data file)",
 )
 _QUERY_FILE_ARG = typer.Argument(..., exists=True, readable=True)
 _DATA_FILE_OPT = typer.Option(
@@ -105,7 +105,7 @@ def merge(
 def infer(
     ontology: list[str] = _ONTOLOGY_OPT,
     data: list[str] = _DATA_OPT,
-    output: Path = _OUTPUT_INFER,
+    output: Path | None = _OUTPUT_INFER,
 ) -> None:
     """Run OWL/RDFS inference over ontology + data and write an inferred Turtle file.
 
@@ -115,6 +115,15 @@ def infer(
     if not files:
         typer.echo("No ontology or data files found to infer.", err=True)
         raise typer.Exit(1)
+
+    # If no output path provided, use inferred.ttl in the
+    # same directory as the first data file
+    if output is None:
+        data_files = _expand_globs(data)
+        if data_files:
+            output = data_files[0].parent / "inferred.ttl"
+        else:
+            output = Path("inferred.ttl")
 
     g = Graph()
     for f in files:
