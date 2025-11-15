@@ -10,7 +10,7 @@ cd "$SCRIPT_DIR" || exit 1
 
 # Run inference
 echo "Running inference over the ontology and data..."
-riot --rdfs=models/portrait_ontology.ttl --out=ttl data/rlm/skeleton.ttl > inferred.ttl
+riot --rdfs=models/portrait_ontology.ttl --out=ttl data/rlm/skeleton.ttl data/rlm/testing-*.ttl > inferred.ttl
 
 # Run the queries
 arq --data=inferred.ttl --query=queries/rlm/q_rowans_guardians.rq
