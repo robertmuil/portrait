@@ -1,0 +1,46 @@
+BASE <http://muil.org/data/eg0/>
+PREFIX : <http://muil.org/data/eg0/>
+PREFIX adms: <http://www.w3.org/ns/adms#>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX vann: <http://purl.org/vocab/vann/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX portrait: <http://muil.org/ontology/portrait/>
+
+: skos:prefLabel                 "Portrait of An Unnamed Dog";
+  skos:description               "A personal portrait of a very particular fictional canine, expressed using the Logical Portrait ontology.";
+  owl:imports                    portrait:;
+  .
+
+:TheArtist  a            owl:Class;
+        rdfs:subClassOf  portrait:Person;
+        skos:prefLabel   "Me";
+        skos:altLabel    "Myself";
+        skos:altLabel    "Subject";
+        skos:definition  "The class of things that contains exactly 1 thing: me, the dog.";
+        skos:scopeNote   "Intend this to be a singleton class locked to the subject of this." .
+
+:dog
+        a                  :Artist;
+        foaf:name          "Unfirst Unlast";
+        foaf:givenName     "Unfirst";
+        foaf:familyName    "Unlast";
+        portrait:childOf   :usher;
+        portrait:parentOf  :polumpkin;
+        a                  portrait:Person .
+
+:usher  a  portrait:Person .
+
+:dog
+        portrait:sibling  :cat;
+        portrait:sibling  :weasel .
+
+:incapacitation_of_dog
+        a                 portrait:Incapacitation;
+        skos:prefLabel    "Incapacitation of Dog";
+        skos:definition   "The event when Dog became incapacitated.";
+        portrait:subject  :dog;
+        .

@@ -1,0 +1,149 @@
+@prefix : <http://muil.org/data/eg0/> .
+@prefix default1: <http://muil.org/ontology/portrait/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+
+<eg0-dog.ttl> {
+    : owl:imports default1: ;
+        skos:description "A personal portrait of a very particular fictional canine, expressed using the Logical Portrait ontology." ;
+        skos:prefLabel "Portrait of An Unnamed Dog" .
+
+    :TheArtist a owl:Class ;
+        rdfs:subClassOf default1:Person ;
+        skos:altLabel "Myself",
+            "Subject" ;
+        skos:definition "The class of things that contains exactly 1 thing: me, the dog." ;
+        skos:prefLabel "Me" ;
+        skos:scopeNote "Intend this to be a singleton class locked to the subject of this." .
+
+    :incapacitation_of_dog a default1:Incapacitation ;
+        default1:subject :dog ;
+        skos:definition "The event when Dog became incapacitated." ;
+        skos:prefLabel "Incapacitation of Dog" .
+
+    :dog a :Artist,
+            default1:Person ;
+        default1:childOf :usher ;
+        default1:parentOf :polumpkin ;
+        default1:sibling :cat,
+            :weasel ;
+        foaf:familyName "Unlast" ;
+        foaf:givenName "Unfirst" ;
+        foaf:name "Unfirst Unlast" .
+
+    :usher a default1:Person .
+}
+
+<portrait_ontology.ttl> {
+    default1:Death a owl:Class ;
+        rdfs:subClassOf default1:Incapacitation ;
+        skos:definition "The event of a person ceasing to live." ;
+        skos:prefLabel "Death" .
+
+    default1:EmailAccount a owl:Class ;
+        rdfs:subClassOf foaf:OnlineAccount ;
+        skos:prefLabel "Email Account" .
+
+    default1:activatesFollowing a owl:ObjectProperty ;
+        rdfs:domain default1:Role ;
+        rdfs:range time:TemporalEntity ;
+        skos:definition "A property indicating that a role is not active until at least the following event (point in time)." ;
+        skos:prefLabel "activates following" .
+
+    default1:friendOf a owl:ObjectProperty,
+            owl:SymmetricProperty ;
+        rdfs:domain default1:Person ;
+        rdfs:range default1:Person ;
+        skos:definition "A person who is a *very close* friend of another person - implies very high degree of familiarity and trust - and is symmetric." ;
+        skos:prefLabel "friend of" .
+
+    default1:fulfils a owl:ObjectProperty ;
+        rdfs:domain default1:Person ;
+        rdfs:range default1:Role ;
+        owl:inverseOf default1:fulfilledBy ;
+        skos:altLabel "has role",
+            "is role of" ;
+        skos:definition "A property indicating that a person has a specific role." ;
+        skos:prefLabel "fulfils" .
+
+    default1:guardianshipOf a owl:ObjectProperty ;
+        rdfs:domain default1:GuardianShip ;
+        rdfs:range default1:Person ;
+        rdfs:subPropertyOf default1:fulfilledBy ;
+        skos:definition "A property indicating over whom the guardian has guardianship." ;
+        skos:prefLabel "guardianship of" .
+
+    default1:hasPatient a owl:ObjectProperty ;
+        rdfs:range foaf:Agent ;
+        skos:definition "A property indicating that something has a patient that is 'affected' by that thing." ;
+        skos:prefLabel "has patient" .
+
+    default1:parentOf a owl:ObjectProperty ;
+        rdfs:domain default1:Person ;
+        rdfs:range default1:Person ;
+        owl:inverseOf default1:childOf ;
+        skos:definition "A person who is a parent of another person." ;
+        skos:prefLabel "parent of" .
+
+    default1:spouseOf a owl:ObjectProperty,
+            owl:SymmetricProperty ;
+        rdfs:domain default1:Person ;
+        rdfs:range default1:Person ;
+        skos:definition "A person who is a spouse of another person." ;
+        skos:prefLabel "spouse of" .
+
+    default1: a owl:Ontology ;
+        vann:preferredNamespacePrefix "portrait" ;
+        skos:altLabel "A Person as Data",
+            "Logical Portrait of the Artist" ;
+        skos:description "A logical representation of the artist's identity and personal life, structured as a set of statements." ;
+        skos:prefLabel "A Portrait of the Artist as a Set of Logical Statements" .
+
+    default1:GuardianShip a default1:Role ;
+        rdfs:subClassOf default1:Person ;
+        skos:definition "A person who is a guardian of another person, typically a parent or legal guardian." ;
+        skos:prefLabel "Guardian" .
+
+    default1:LifeEvent a owl:Class ;
+        rdfs:subClassOf time:TemporalEntity ;
+        skos:definition "A significant event in the life of the artist." ;
+        skos:prefLabel "Life Event" .
+
+    default1:childOf a owl:ObjectProperty ;
+        rdfs:domain default1:Person ;
+        rdfs:range default1:Person ;
+        skos:definition "A person who is a child of another person." ;
+        skos:prefLabel "child of" .
+
+    default1:hasAgent a owl:ObjectProperty ;
+        rdfs:range foaf:Agent ;
+        skos:definition "A property indicating that something has an agent that is 'responsible' for that thing." ;
+        skos:prefLabel "has agent" .
+
+    default1:Incapacitation a owl:Class ;
+        rdfs:subClassOf default1:LifeEvent,
+            time:Instant ;
+        skos:definition "An event where a person is permanently no longer able to perform normal activities due to health or other reasons and ceases to be capable of having dependants." ;
+        skos:prefLabel "Incapacitation" .
+
+    default1:fulfilledBy a owl:ObjectProperty ;
+        rdfs:domain default1:Role ;
+        rdfs:range default1:Person ;
+        rdfs:subPropertyOf default1:hasAgent ;
+        skos:definition "A property indicating that a role has an agent, the person who fulfils that role." ;
+        skos:prefLabel "fulfilled by" .
+
+    default1:Role a owl:Class ;
+        rdfs:subClassOf owl:Thing,
+            time:ProperInterval ;
+        skos:definition "A role that a person can have in relation to another person." ;
+        skos:prefLabel "Role" .
+
+    default1:Person a owl:Class ;
+        owl:equivalentClass foaf:Person .
+}
+

@@ -1,0 +1,67 @@
+@prefix : <http://muil.org/data/eg0/> .
+@prefix default1: <http://muil.org/ontology/portrait/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+<inferences_owl> {
+    :TheArtist rdfs:subClassOf foaf:Person .
+
+    :incapacitation_of_dog a default1:LifeEvent,
+            time:Instant,
+            time:TemporalEntity .
+
+    :polumpkin a default1:Person,
+            foaf:Person ;
+        default1:childOf :dog .
+
+    :usher a foaf:Person ;
+        default1:parentOf :dog .
+
+    default1:Death rdfs:subClassOf default1:LifeEvent,
+            time:Instant,
+            time:TemporalEntity .
+
+    default1:GuardianShip a time:ProperInterval ;
+        rdfs:subClassOf foaf:Person .
+
+    default1:Incapacitation rdfs:subClassOf time:TemporalEntity .
+
+    default1:activatesFollowing rdfs:domain time:ProperInterval .
+
+    default1:childOf rdfs:domain foaf:Person ;
+        rdfs:range foaf:Person .
+
+    default1:friendOf rdfs:domain foaf:Person ;
+        rdfs:range foaf:Person .
+
+    default1:fulfilledBy rdfs:domain time:ProperInterval ;
+        rdfs:range foaf:Agent,
+            foaf:Person .
+
+    default1:fulfils rdfs:domain foaf:Person ;
+        rdfs:range time:ProperInterval .
+
+    default1:guardianshipOf rdfs:domain default1:Person,
+            default1:Role,
+            time:ProperInterval,
+            foaf:Person ;
+        rdfs:range foaf:Agent,
+            foaf:Person ;
+        rdfs:subPropertyOf default1:hasAgent .
+
+    default1:parentOf rdfs:domain foaf:Person ;
+        rdfs:range foaf:Person .
+
+    default1:spouseOf rdfs:domain foaf:Person ;
+        rdfs:range foaf:Person .
+
+    :dog a foaf:Person .
+
+    default1:Person rdfs:subClassOf foaf:Person .
+
+    foaf:Person rdfs:subClassOf default1:Person ;
+        owl:equivalentClass default1:Person .
+}
+
