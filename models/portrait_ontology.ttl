@@ -1,13 +1,10 @@
 @prefix : <http://muil.org/ontology/portrait/> .
-@prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix owl: <http://www.w3.org/2002/07/owl#> .
-@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix time: <http://www.w3.org/2006/time#> .
 @prefix vann: <http://purl.org/vocab/vann/> .
-@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
 @base <http://muil.org/ontology/portrait/> .
 
@@ -114,6 +111,7 @@
     rdfs:range :Person ;
     skos:prefLabel "spouse of" ;
     skos:definition "A person who is a spouse of another person." ;
+    rdfs:subPropertyOf :relationOf ;
     .
 
 :childOf a owl:ObjectProperty ;
@@ -123,11 +121,26 @@
     skos:definition "A person who is a child of another person." ;
     .
 
+:sonOf rdfs:subPropertyOf :childOf .
+:daughterOf rdfs:subPropertyOf :childOf .
+
 :parentOf a owl:ObjectProperty ;
     rdfs:domain :Person ;
     rdfs:range :Person ;
     owl:inverseOf :childOf ;
     skos:prefLabel "parent of" ;
     skos:definition "A person who is a parent of another person." ;
+    rdfs:subPropertyOf :relationOf ;
     .
 
+:fatherOf rdfs:subPropertyOf :parentOf .
+:motherOf rdfs:subPropertyOf :parentOf .
+
+:relationOf a owl:ObjectProperty, owl:SymmetricProperty, owl:TransitiveProperty ;
+    skos:prefLabel "relation of" ;
+    skos:definition "connects relations (biological or by marriage or civil partnership)."@en ;
+    .
+
+:siblingOf rdfs:subPropertyOf :relationOf .
+:brotherOf rdfs:subPropertyOf :siblingOf .
+:sisterOf rdfs:subPropertyOf :siblingOf .
