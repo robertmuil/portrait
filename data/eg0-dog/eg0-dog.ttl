@@ -24,7 +24,7 @@ PREFIX portrait: <http://muil.org/ontology/portrait/>
         skos:scopeNote   "Intend this to be a singleton class locked to the subject of this." .
 
 :dog
-        a                  :Artist;
+        a                  :TheArtist;
         foaf:name          "Unfirst Unlast";
         foaf:givenName     "Unfirst";
         foaf:familyName    "Unlast";

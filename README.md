@@ -16,7 +16,7 @@ Use [`pythinfer`](https://github.com/robertmuil/pythinfer) to merge and run infe
 `pythinfer` uses a yaml project file, and an example is established here.
 
 To use:
-`uvx ~/git/pythinfer query queries/rlm/q_rowans_guardians.rq
+`cd data/eg0-dog && uvx ~/git/pythinfer query queries/q_test.rq
 
 ### Why not `riot`?
 Note that providing multiple data files to `riot` does *not* merge them as graphs in the result - they are each processed separately and then just appended to the output, meaning duplication of prefixes and misordering of triples. Also probably means that the application of inference is incomplete.
